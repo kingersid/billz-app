@@ -1,0 +1,22 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Bill {
+  id              Int      @id @default(autoincrement())
+  customerName    String
+  phoneNumber     String
+  articlePurchased String
+  numberOfPieces  Int
+  pricePerPiece   Float
+  totalAmount     Float
+  grandTotal      Float
+  createdAt       DateTime @default(now())
+}
